@@ -58,7 +58,7 @@ function fixture(options = {}) {
         headerValues = JSON.parse(init.body).values[0];
         return Response.json({ updatedCells: 12 });
       }
-      if (method === 'POST' && range === "'Waitlist'!A:L:append") {
+      if (method === 'POST' && range === "'Waitlist'!A1:L1:append") {
         assert.equal(new URL(url).searchParams.get('valueInputOption'), 'RAW');
         assert.equal(new URL(url).searchParams.get('insertDataOption'), 'INSERT_ROWS');
         if (options.sheetFailure) return Response.json({ secret: 'upstream details' }, { status: 403 });
