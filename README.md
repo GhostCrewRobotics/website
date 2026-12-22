@@ -107,4 +107,3 @@ Vercel firewall. The browser shows success only after a confirmed Sheet save.
 
 - Riya Sharda (hardware) — riya@ghostcrewrobotics.com
 - Jasmine Chao (software) — jasmine@ghostcrewrobotics.com
-- Madison Heiman (co-founder) — madison@ghostcrewrobotics.com
