@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GhostCrew — Autonomous robots that prep ballparks</title>
-<meta name="description" content="GhostCrew is building autonomous robots that drag and chalk baseball and softball infields, so every field is ready by first pitch. Join the waitlist.">
+<meta name="description" content="GhostCrew is building autonomous robots that drag and chalk baseball and softball infields, so every field is ready by first pitch. Request a demo.">
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="/logo.png">
 <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
@@ -15,7 +15,7 @@
 </head>
 <body class="bg-ink-950 font-sans text-[15px] leading-relaxed text-white/70 antialiased overflow-x-clip">
 
-<a href="#waitlist" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-brand-400 focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-ink-950">Skip to the waitlist</a>
+<a href="#waitlist" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-brand-400 focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-ink-950">Skip to the demo request form</a>
 
 <!-- ================= header ================= -->
 <header id="site-header" data-scrolled="false"
@@ -29,7 +29,7 @@
       <a href="#how" class="hidden rounded-full px-3.5 py-2 text-[13px] font-medium text-white/60 transition-colors hover:text-white md:inline-block">How it works</a>
       <a href="#system" class="hidden rounded-full px-3.5 py-2 text-[13px] font-medium text-white/60 transition-colors hover:text-white md:inline-block">The robot</a>
       <a href="#roi" class="hidden rounded-full px-3.5 py-2 text-[13px] font-medium text-white/60 transition-colors hover:text-white md:inline-block">ROI</a>
-      <a href="#waitlist" class="ml-1 inline-flex h-9 items-center rounded-full border border-white/10 bg-white/[0.04] px-4 text-[13px] font-medium text-white transition-all duration-200 hover:border-brand-400/50 hover:bg-brand-400/10 hover:text-white">Join the waitlist</a>
+      <a href="#waitlist" class="ml-1 inline-flex h-9 items-center rounded-full border border-white/10 bg-white/[0.04] px-4 text-[13px] font-medium text-white transition-all duration-200 hover:border-brand-400/50 hover:bg-brand-400/10 hover:text-white">Request a demo</a>
     </nav>
   </div>
 </header>
@@ -114,15 +114,15 @@
       </div>
 
       <!-- simulation reel: /media/ghostcrew-sim-reel.mp4 (H.264 loop). The SVG above shows if it can't load. -->
-      <video id="hero-video" class="absolute inset-0 h-full w-full reel-feather object-cover opacity-0 transition-opacity duration-1000 md:scale-[0.78] group-data-[video=ready]:opacity-100"
+      <video id="hero-video" class="absolute inset-0 h-full w-full reel-feather lg:inset-auto lg:right-0 lg:top-1/2 lg:aspect-video lg:h-auto lg:w-[60%] lg:-translate-y-1/2 object-cover opacity-0 brightness-110 contrast-105 saturate-110 transition-opacity duration-1000 group-data-[video=ready]:opacity-100"
         muted autoplay loop playsinline preload="auto" disablepictureinpicture>
         <source src="/media/ghostcrew-sim-reel.mp4" type="video/mp4">
       </video>
 
       <!-- legibility overlays (extra tint only once the bright reel is showing) -->
-      <div class="absolute inset-0 bg-black/0 transition-colors duration-1000 group-data-[video=ready]:bg-black/40"></div>
-      <div class="absolute inset-0 bg-linear-to-b from-black/80 via-transparent to-black"></div>
-      <div class="absolute inset-0 bg-linear-to-r from-black/85 via-black/40 to-transparent lg:via-black/10"></div>
+      <div class="absolute inset-0 bg-black/0 transition-colors duration-1000 group-data-[video=ready]:bg-black/0"></div>
+      <div class="absolute inset-0 bg-linear-to-b from-black/50 via-transparent via-30% to-black/60"></div>
+      <div class="absolute inset-0 bg-linear-to-r from-black/75 via-black/45 to-black/10 lg:from-black/60 lg:via-black/20 lg:via-40% lg:to-transparent lg:to-55%"></div>
     </div>
 
     <!-- floating ambient control pill -->
@@ -151,24 +151,24 @@
     <!-- copy -->
     <div class="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 pb-16 pt-36 sm:px-6 sm:pb-20 lg:px-8 lg:pb-28">
       <div class="max-w-[58rem]">
-        <p class="glass inline-flex items-center gap-2.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-brand-400 sm:px-3.5 sm:text-xs sm:tracking-[0.2em]">
+        <p class="inline-flex items-center gap-2.5 whitespace-nowrap border border-white/10 bg-black/60 rounded-full px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-brand-400 sm:px-3.5 sm:text-xs sm:tracking-[0.2em]">
           <span class="h-1.5 w-1.5 rounded-full bg-brand-400 shadow-[0_0_10px_2px_rgba(16,217,117,.7)]"></span>
           Autonomous Infield Robotics <span class="text-white/25">·</span> CMU Founded
         </p>
 
-        <h1 id="hero-h" class="mt-7 text-[clamp(2.4rem,0.9rem+3.7vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-white [text-wrap:balance]">
+        <h1 id="hero-h" class="mt-7 text-[clamp(2.4rem,0.9rem+3.7vw,4.6rem)] lg:text-[clamp(2.6rem,3.9vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-white [text-wrap:balance]">
           <span class="block">Autonomous robots</span>
           <span class="block">that prep <span class="bg-linear-to-r from-brand-300 to-brand-400 bg-clip-text text-transparent">ballparks.</span></span>
         </h1>
 
-        <p class="mt-7 max-w-xl text-base leading-relaxed text-white/60 sm:text-lg">
+        <p class="mt-7 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg lg:max-w-md">
           GhostCrew drags and chalks baseball and softball infields, so your fields are ready by first pitch. Set the schedule in the app and let the robot do the prep.
         </p>
 
         <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
           <a href="#waitlist"
             class="group/btn inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand-400 px-7 text-[15px] font-semibold text-ink-950 shadow-[0_0_0_1px_rgba(16,217,117,.6),0_10px_40px_-10px_rgba(16,217,117,.7)] transition-all duration-200 hover:-translate-y-px hover:bg-brand-300 hover:shadow-[0_0_0_1px_rgba(95,240,166,.8),0_16px_50px_-10px_rgba(16,217,117,.9)] active:translate-y-0">
-            Join the waitlist
+            Request a demo
             <svg viewBox="0 0 16 16" class="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
           </a>
           <a href="#how"
@@ -190,15 +190,17 @@
           Upload the schedule. Play ball.
         </h2>
       </div>
-      <figure data-reveal class="relative mt-12 overflow-hidden rounded-3xl border border-white/[0.08]">
-        <img src="/media/concept-render.jpg" width="1600" height="900" loading="lazy" alt="Concept render of a GhostCrew robot chalking lines on a dirt infield" class="h-auto w-full">
+      <div class="mt-12 grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
+      <figure data-reveal class="relative overflow-hidden rounded-3xl border border-white/[0.08]">
+        <img src="/media/concept-render.jpg" width="1600" height="900" loading="lazy" alt="Concept render of a GhostCrew robot chalking lines on a dirt infield" class="h-auto w-full lg:aspect-[4/3] lg:object-cover">
         <figcaption class="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-xs text-white/80 sm:bottom-5 sm:left-5">Concept render</figcaption>
       </figure>
-      <ol data-reveal role="list" class="mt-10 grid gap-8 md:grid-cols-3">
+      <ol data-reveal role="list" class="grid gap-8">
         <li class="border-t border-white/10 pt-6"><p class="font-mono text-xs tracking-[0.18em] text-brand-400">01</p><h3 class="mt-3 text-xl font-semibold tracking-tight text-white">Set the schedule</h3><p class="mt-2 text-[15px] text-white/55">Choose a baseball or softball layout and tell the app when each field needs to be ready.</p></li>
         <li class="border-t border-white/10 pt-6"><p class="font-mono text-xs tracking-[0.18em] text-brand-400">02</p><h3 class="mt-3 text-xl font-semibold tracking-tight text-white">GhostCrew preps the field</h3><p class="mt-2 text-[15px] text-white/55">The robot drags the infield smooth, then chalks the foul lines and batter&rsquo;s boxes.</p></li>
         <li class="border-t border-white/10 pt-6"><p class="font-mono text-xs tracking-[0.18em] text-brand-400">03</p><h3 class="mt-3 text-xl font-semibold tracking-tight text-white">Ready by first pitch</h3><p class="mt-2 text-[15px] text-white/55">The app tells your staff when each field is done, and the robot moves down the list.</p></li>
       </ol>
+      </div>
     </div>
   </section>
 
@@ -417,7 +419,7 @@
             <svg viewBox="0 0 16 16" class="mt-0.5 h-4 w-4 shrink-0 text-brand-400" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 7.25V11M8 5v.01"/></svg>
             <p class="text-[13px] leading-relaxed text-white/50">
               <span class="font-medium text-white/75">How we estimate this.</span>
-              Fields &times; workers &times; games per week &times; about 25 minutes of hands-on time per worker, per prep, across 52 weeks a year. Actual results vary with season length, prep routines, and field conditions. Join the waitlist and we&rsquo;ll help estimate savings for your complex.
+              Fields &times; workers &times; games per week &times; about 25 minutes of hands-on time per worker, per prep, across 52 weeks a year. Actual results vary with season length, prep routines, and field conditions. Request a demo and we&rsquo;ll help estimate savings for your complex.
             </p>
           </div>
 
@@ -425,7 +427,7 @@
 
           <a id="roi-cta" href="#waitlist"
             class="group/btn mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand-400 px-6 text-[15px] font-semibold text-ink-950 shadow-[0_0_0_1px_rgba(16,217,117,.6),0_10px_40px_-10px_rgba(16,217,117,.7)] transition-all duration-200 hover:-translate-y-px hover:bg-brand-300 active:translate-y-0">
-            Join the waitlist
+            Request a demo
             <svg viewBox="0 0 16 16" class="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
           </a>
         </div>
@@ -439,16 +441,16 @@
 
     <div class="relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
       <div class="lg:col-span-5" data-reveal>
-        <p class="text-xs font-medium uppercase tracking-[0.2em] text-brand-400">Waitlist</p>
+        <p class="text-xs font-medium uppercase tracking-[0.2em] text-brand-400">Request a demo</p>
         <h2 id="waitlist-h" class="mt-4 text-[clamp(2rem,1.2rem+3vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-white [text-wrap:balance]">
-          Every field ready. Let&rsquo;s play ball.
+          See GhostCrew in action.
         </h2>
-        <p class="mt-5 max-w-md text-base text-white/55">Join the waitlist for GhostCrew news, product updates, and launch announcements.</p>
+        <p class="mt-5 max-w-md text-base text-white/55">Tell us about your facility and we will contact you about a demo. You will also get GhostCrew news and product updates by email.</p>
 
         <ul class="mt-10 grid gap-4 text-[15px] text-white/65" role="list">
           <li class="flex gap-3"><svg viewBox="0 0 16 16" class="mt-1 h-4 w-4 shrink-0 text-brand-400" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>Built for baseball and softball complexes of any size</li>
           <li class="flex gap-3"><svg viewBox="0 0 16 16" class="mt-1 h-4 w-4 shrink-0 text-brand-400" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>A direct line to the engineers building it</li>
-          <li class="flex gap-3"><svg viewBox="0 0 16 16" class="mt-1 h-4 w-4 shrink-0 text-brand-400" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>Field tests, product progress, and launch updates</li>
+          <li class="flex gap-3"><svg viewBox="0 0 16 16" class="mt-1 h-4 w-4 shrink-0 text-brand-400" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>First demos planned for spring 2027</li>
         </ul>
       </div>
 
@@ -466,11 +468,16 @@
                   class="h-12 w-full rounded-xl border border-white/[0.08] bg-black/50 px-4 text-[15px] text-white shadow-[inset_0_1px_2px_rgba(0,0,0,.6)] outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-white/25 hover:border-white/15 focus:border-brand-400/70 focus:ring-4 focus:ring-brand-400/15">
               </div>
               <div class="grid gap-2">
-                <label for="wl-email" class="text-[13px] font-medium text-white/75">Work email <span class="text-brand-400" aria-hidden="true">*</span></label>
+                <label for="wl-email" class="text-[13px] font-medium text-white/75">Email <span class="text-brand-400" aria-hidden="true">*</span></label>
                 <input id="wl-email" name="email" type="email" required maxlength="254" autocomplete="email"
                   class="h-12 w-full rounded-xl border border-white/[0.08] bg-black/50 px-4 text-[15px] text-white shadow-[inset_0_1px_2px_rgba(0,0,0,.6)] outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-white/25 hover:border-white/15 focus:border-brand-400/70 focus:ring-4 focus:ring-brand-400/15">
               </div>
-              <div class="grid gap-2 sm:col-span-2">
+              <div class="grid gap-2">
+                <label for="wl-phone" class="text-[13px] font-medium text-white/75">Phone <span class="text-brand-400" aria-hidden="true">*</span></label>
+                <input id="wl-phone" name="phone" type="tel" required maxlength="40" autocomplete="tel" pattern="[0-9+\(\)\.\s\-x]{7,40}" title="Enter a phone number, such as 412-555-0123"
+                  class="h-12 w-full rounded-xl border border-white/[0.08] bg-black/50 px-4 text-[15px] text-white shadow-[inset_0_1px_2px_rgba(0,0,0,.6)] outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-white/25 hover:border-white/15 focus:border-brand-400/70 focus:ring-4 focus:ring-brand-400/15">
+              </div>
+              <div class="grid gap-2">
                 <label for="wl-org" class="text-[13px] font-medium text-white/75">Facility / organization <span class="font-normal text-white/35">(optional)</span></label>
                 <input id="wl-org" name="organization" type="text" maxlength="200" autocomplete="organization"
                   class="h-12 w-full rounded-xl border border-white/[0.08] bg-black/50 px-4 text-[15px] text-white shadow-[inset_0_1px_2px_rgba(0,0,0,.6)] outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-white/25 hover:border-white/15 focus:border-brand-400/70 focus:ring-4 focus:ring-brand-400/15">
@@ -506,7 +513,7 @@
               <div class="sm:col-span-2">
                 <button id="waitlist-submit" type="submit"
                   class="group/btn inline-flex h-13 w-full items-center justify-center gap-2 rounded-full bg-brand-400 px-7 text-[15px] font-semibold text-ink-950 shadow-[0_0_0_1px_rgba(16,217,117,.6),0_10px_40px_-10px_rgba(16,217,117,.7)] transition-all duration-200 hover:-translate-y-px hover:bg-brand-300 active:translate-y-0 disabled:pointer-events-none disabled:opacity-60">
-                  <span data-label>Join the waitlist</span>
+                  <span data-label>Request a demo</span>
                   <svg viewBox="0 0 16 16" class="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
                 </button>
               </div>
@@ -541,7 +548,7 @@
           <li><a href="#how" class="text-white/60 transition-colors hover:text-white">How it works</a></li>
           <li><a href="#system" class="text-white/60 transition-colors hover:text-white">The robot</a></li>
           <li><a href="#roi" class="text-white/60 transition-colors hover:text-white">ROI Calculator</a></li>
-          <li><a href="#waitlist" class="text-white/60 transition-colors hover:text-white">Waitlist</a></li>
+          <li><a href="#waitlist" class="text-white/60 transition-colors hover:text-white">Request a demo</a></li>
         </ul>
       </nav>
 
@@ -745,8 +752,8 @@
       '<span class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-brand-400/15 text-brand-400 shadow-[0_0_40px_-6px_rgba(16,217,117,.7)]">' +
         '<svg viewBox="0 0 16 16" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg></span>' +
       '<p class="text-xs font-medium uppercase tracking-[0.2em] text-brand-400">Request received</p>' +
-      '<p class="text-3xl font-semibold tracking-tight text-white">You’re on the list.</p>' +
-      '<p class="mx-auto max-w-sm text-white/55">We’ll reach out before the robot does.</p>';
+      '<p class="text-3xl font-semibold tracking-tight text-white">You’re on the demo list.</p>' +
+      '<p class="mx-auto max-w-sm text-white/55">We’ll be in touch about a demo.</p>';
     form.replaceWith(confirm);
     confirm.focus();
   }

@@ -62,14 +62,14 @@ not in HTML, Git, or chat. `.env.example` contains names only, with no credentia
 
 The function uses the existing `Waitlist` tab. Columns A–F match the original Apps Script:
 Timestamp, Name, Email, Facility / organization, Role, Number of fields. New submissions
-also write G–K: Newsletter opt-in, Newsletter consent text, MailerLite status, Signup ID,
-Sync updated at. The timestamp is UTC ISO 8601, and RAW writes keep submitted text literal.
+also write G–L: Newsletter opt-in, Newsletter consent text, MailerLite status, Signup ID,
+Sync updated at, Phone. The timestamp is UTC ISO 8601, and RAW writes keep submitted text literal.
 
 The first request adds missing header labels. If existing columns have different labels,
 the request fails rather than overwrite them. Review the layout before deployment. The
 function never reads existing signup rows or imports them to MailerLite.
 
-Joining the waitlist also subscribes the person to GhostCrew email updates, as explained
+Requesting a demo also subscribes the person to GhostCrew email updates, as explained
 above the form. There is no separate newsletter checkbox. New signups record `yes` and
 the displayed signup wording in columns G–H, with `queued` in column I while syncing is
 paused. Existing rows retain their original consent values. Queued rows are retained for

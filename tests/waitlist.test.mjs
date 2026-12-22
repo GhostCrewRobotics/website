@@ -11,7 +11,7 @@ const credentials = {
 };
 const google = 'https://sheets.googleapis.com/v4/spreadsheets/test-sheet/values/';
 const mailerlite = 'https://connect.mailerlite.com/api/subscribers';
-const data = { name: 'Test Person', email: 'test@example.invalid', organization: 'Test Facility', role: 'Coach', fields: '4–7' };
+const data = { name: 'Test Person', email: 'test@example.invalid', organization: 'Test Facility', role: 'Coach', fields: '4–7', phone: '+1 (412) 555-0123' };
 
 function request(input = data, overrides = {}) {
   return new Request('https://www.ghostcrewrobotics.com/api/waitlist', {
@@ -50,21 +50,21 @@ function fixture(options = {}) {
     if (url.startsWith(google)) {
       assert.equal(init.headers.Authorization, 'Bearer fake-access-token');
       const range = decodeURIComponent(url.slice(google.length).split('?')[0]);
-      if (method === 'GET' && range === "'Waitlist'!A1:K1") {
+      if (method === 'GET' && range === "'Waitlist'!A1:L1") {
         return Response.json({ values: [headerValues] });
       }
-      if (method === 'PUT' && range === "'Waitlist'!A1:K1") {
+      if (method === 'PUT' && range === "'Waitlist'!A1:L1") {
         assert.equal(new URL(url).searchParams.get('valueInputOption'), 'RAW');
         headerValues = JSON.parse(init.body).values[0];
-        return Response.json({ updatedCells: 11 });
+        return Response.json({ updatedCells: 12 });
       }
-      if (method === 'POST' && range === "'Waitlist'!A:K:append") {
+      if (method === 'POST' && range === "'Waitlist'!A:L:append") {
         assert.equal(new URL(url).searchParams.get('valueInputOption'), 'RAW');
         assert.equal(new URL(url).searchParams.get('insertDataOption'), 'INSERT_ROWS');
         if (options.sheetFailure) return Response.json({ secret: 'upstream details' }, { status: 403 });
         rows.push(JSON.parse(init.body).values[0]);
         const row = rows.length + 1;
-        return Response.json(options.missingRange ? {} : { updates: { updatedRange: `Waitlist!A${row}:K${row}`, updatedRows: 1 } });
+        return Response.json(options.missingRange ? {} : { updates: { updatedRange: `Waitlist!A${row}:L${row}`, updatedRows: 1 } });
       }
       if (method === 'PUT' && /^'Waitlist'!I\d+:K\d+$/.test(range)) {
         if (options.statusFailure) throw new Error('private upstream failure');
@@ -118,7 +118,7 @@ test('enabled sync adds only the submitted email, and never imports the Sheet or
   assert.equal(payload.status, undefined);
   assert.deepEqual(f.updates[0], ['synced', f.rows[0][9], '2026-10-21T12:00:00.000Z']);
   assert.ok(!f.calls.some((c) => /campaigns|automations|batch|import/.test(c.url)));
-  assert.ok(f.calls.filter((c) => c.url.startsWith(google) && c.method === 'GET').every((c) => decodeURIComponent(c.url).endsWith("'Waitlist'!A1:K1")));
+  assert.ok(f.calls.filter((c) => c.url.startsWith(google) && c.method === 'GET').every((c) => decodeURIComponent(c.url).endsWith("'Waitlist'!A1:L1")));
 });
 
 for (const status of ['unsubscribed', 'bounced', 'junk', 'unconfirmed']) {
@@ -192,6 +192,22 @@ test('formula-looking names are stored literally using RAW writes', async () => 
   assert.equal(f.rows[0][1], name);
 });
 
+test('phone is saved in the last column, literally, and never sent to MailerLite', async () => {
+  const f = fixture({ headerValues: HEADERS.slice(0, 11), env: { MAILERLITE_SYNC_ENABLED: 'true' } });
+  assert.equal((await f.handler(request())).status, 200);
+  assert.equal(HEADERS[11], 'Phone');
+  assert.equal(f.rows[0].length, HEADERS.length);
+  assert.equal(f.rows[0][11], data.phone);
+  assert.ok(!f.calls.some((c) => c.url.startsWith(mailerlite) && String(c.body).includes('555')));
+});
+
+test('submissions from a page without the phone field still save', async () => {
+  const f = fixture();
+  const { phone, ...older } = data;
+  assert.equal((await f.handler(request(older))).status, 200);
+  assert.equal(f.rows[0][11], '');
+});
+
 test('honeypot accepts silently without any external request', async () => {
   const f = fixture();
   assert.equal((await f.handler(request({ _gotcha: 'bot' }))).status, 200);
@@ -201,7 +217,7 @@ test('honeypot accepts silently without any external request', async () => {
 for (const invalid of [
   { ...data, name: '' }, { ...data, email: 'not-an-email' }, { ...data, name: 'x'.repeat(121) },
   { ...data, organization: 'x'.repeat(201) }, { ...data, role: 'Admin' }, { ...data, fields: '1000' },
-  { ...data, name: 'Name\nInjected' },
+  { ...data, name: 'Name\nInjected' }, { ...data, phone: 'call me' }, { ...data, phone: '123' },
 ]) {
   test(`invalid input rejected without external requests: ${Object.keys(invalid).find((key) => invalid[key] !== data[key])}`, async () => {
     const f = fixture();

@@ -8,7 +8,7 @@ const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const code = html.split('/* ---------- waitlist form ---------- */')[1].split('</script>')[0];
 
 function fixture(fetchImpl) {
-  const label = { textContent: 'Join the waitlist' };
+  const label = { textContent: 'Request a demo' };
   const btn = { disabled: false, querySelector: () => label, setAttribute() {}, removeAttribute() {}, focus() {} };
   const error = { hidden: true };
   let submit, replacement, focusCount = 0, validity = true;
@@ -64,7 +64,7 @@ for (const [name, response] of [
     assert.equal(f.replacement(), undefined);
     assert.equal(f.error.hidden, false);
     assert.equal(f.btn.disabled, false);
-    assert.equal(f.label.textContent, 'Join the waitlist');
+    assert.equal(f.label.textContent, 'Request a demo');
   });
 }
 
