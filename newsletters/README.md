@@ -35,8 +35,8 @@ Update:
   Change their headings if different ones fit better.
 - **Main button:** give readers one useful action, such as watching a demo or
   replying with feedback. Change both its wording and its link.
-- **Mailing address:** replace `[Add your company mailing address]` with our chosen
-  company mailing address, or use MailerLite's company-details footer.
+- **Mailing address:** the template does not include one. US law requires a postal
+  address in marketing emails, so add a business address or PO box before sending.
 
 Keep it short and specific. Only include progress and dates we can stand behind.
 The current template has introductory copy; we should not repeat that every issue.
@@ -129,7 +129,8 @@ On the final review screen, check:
 - [ ] This is the public newsletter draft, not the internal test.
 - [ ] The subject, issue number, and preheader are correct.
 - [ ] The sender and reply-to addresses are correct.
-- [ ] There is no leftover sample copy or mailing-address placeholder.
+- [ ] There is no leftover sample copy.
+- [ ] A business mailing address or PO box is included.
 - [ ] The phone and desktop previews look good.
 - [ ] The links go to the right places.
 - [ ] The recipient group and count are correct.

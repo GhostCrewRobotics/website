@@ -113,7 +113,7 @@ test('enabled sync adds only the submitted email, and never imports the Sheet or
   const post = f.calls.find((c) => c.url === mailerlite && c.method === 'POST');
   const payload = JSON.parse(post.body);
   assert.deepEqual(payload, {
-    email: data.email, fields: { name: data.name, company: data.organization }, groups: ['12345'], resubscribe: false,
+    email: data.email, fields: { name: 'Test', last_name: 'Person', company: data.organization }, groups: ['12345'], resubscribe: false,
   });
   assert.equal(payload.status, undefined);
   assert.deepEqual(f.updates[0], ['synced', f.rows[0][9], '2026-10-21T12:00:00.000Z']);
